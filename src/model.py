@@ -9,6 +9,7 @@ from tensorflow.keras import layers, models
 from typing import List, Optional
 import logging
 import yaml
+import numpy as np
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -205,8 +206,9 @@ class Autoencoder:
             Array of reconstruction errors
         """
         X_pred = self.predict(X)
-        mse = tf.keras.losses.mean_squared_error(X, X_pred)
-        return mse.numpy()
+        # Calculate MSE manually for each sample
+        mse = np.mean((X - X_pred) ** 2, axis=1)
+        return mse
     
     def save_model(self, filepath: str):
         """Save the model to disk."""
@@ -218,7 +220,22 @@ class Autoencoder:
     
     def load_model(self, filepath: str):
         """Load the model from disk."""
-        self.model = keras.models.load_model(filepath)
+        try:
+            # Try loading with custom objects
+            self.model = keras.models.load_model(filepath, compile=False)
+            # Recompile with the same settings
+            optimizer = self._get_optimizer()
+            self.model.compile(
+                optimizer=optimizer,
+                loss='mse',
+                metrics=['mae']
+            )
+        except Exception as e:
+            logger.warning(f"Standard load failed: {e}. Trying alternative method...")
+            # Alternative: load weights only (requires model to be built first)
+            # For now, just try loading without compile
+            self.model = keras.models.load_model(filepath, compile=False)
+        
         logger.info(f"Model loaded from: {filepath}")
         
         # Reconstruct encoder and decoder

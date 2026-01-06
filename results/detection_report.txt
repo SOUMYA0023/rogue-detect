@@ -1,0 +1,62 @@
+
+============================================================
+Rogue Device Detection Report
+============================================================
+Generated: 2026-01-06 11:09:53
+
+Summary:
+  Total samples analyzed: 10000
+  Normal traffic detected: 7600 (76.00%)
+  Anomalies detected: 2400 (24.00%)
+
+Detection Threshold: 1.387268
+
+Statistics:
+  Mean reconstruction error: 745.6210
+  Std reconstruction error: 25137.3446
+  Min reconstruction error: 0.2206
+  Max reconstruction error: 1772239.4218
+
+Top 10 Anomalies (by reconstruction error):
+
+  Sample 9003:
+    Reconstruction Error: 1772239.4218
+    Anomaly Score: 1277503.28x threshold
+
+  Sample 7530:
+    Reconstruction Error: 1238903.5047
+    Anomaly Score: 893052.75x threshold
+
+  Sample 4413:
+    Reconstruction Error: 1011616.4036
+    Anomaly Score: 729214.83x threshold
+
+  Sample 4616:
+    Reconstruction Error: 485274.1167
+    Anomaly Score: 349805.60x threshold
+
+  Sample 2462:
+    Reconstruction Error: 369287.5558
+    Anomaly Score: 266197.70x threshold
+
+  Sample 797:
+    Reconstruction Error: 259597.4215
+    Anomaly Score: 187128.53x threshold
+
+  Sample 6816:
+    Reconstruction Error: 236803.4992
+    Anomaly Score: 170697.73x threshold
+
+  Sample 7510:
+    Reconstruction Error: 205662.6394
+    Anomaly Score: 148250.11x threshold
+
+  Sample 1581:
+    Reconstruction Error: 179282.1999
+    Anomaly Score: 129234.01x threshold
+
+  Sample 8572:
+    Reconstruction Error: 139899.3163
+    Anomaly Score: 100845.20x threshold
+
+============================================================

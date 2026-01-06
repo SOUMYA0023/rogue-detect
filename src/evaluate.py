@@ -102,8 +102,8 @@ class Evaluator:
         # Separate normal and anomalous
         normal_df, anomalous_df = self.preprocessor.separate_normal_anomalous(df_clean)
         
-        # Process features (using the same feature engineering as training)
-        X_normal = self.feature_engineer.process_features(normal_df, fit=False)
+        # Process features - fit on normal data first (same as training)
+        X_normal = self.feature_engineer.process_features(normal_df, fit=True)
         X_anomalous = self.feature_engineer.process_features(anomalous_df, fit=False)
         
         # Create labels

@@ -1,59 +1,45 @@
-# Configuration file for Rogue Device Detection System
-
-# Data Configuration
+anomaly_detection:
+  threshold_method: percentile
+  threshold_multiplier: 1.5
+  threshold_percentile: 95.0
 data:
-  dataset_name: "CICIDS2017"  # Options: CICIDS2017, UNSW-NB15, NSL-KDD
-  raw_data_path: "data/raw"
-  processed_data_path: "data/processed"
+  dataset_name: CICIDS2017
+  normal_class_label: BENIGN
+  processed_data_path: data/processed
+  raw_data_path: data/raw
+  test_split: 0.15
   train_split: 0.7
   validation_split: 0.15
-  test_split: 0.15
-  normal_class_label: "BENIGN"  # Label for normal traffic (dataset-specific)
-
-# Feature Engineering
+evaluation:
+  metrics_file: results/metrics.txt
+  plots_dir: results/plots
+  save_predictions: true
 features:
-  remove_categorical: true
-  handle_missing: "drop"  # Options: drop, mean, median
-  normalization: "standard"  # Options: standard, minmax, robust
-  feature_selection: true
   correlation_threshold: 0.95
-
-# Model Configuration
+  feature_selection: true
+  handle_missing: drop
+  normalization: standard
+  remove_categorical: true
+logging:
+  level: INFO
+  log_file: logs/training.log
 model:
-  architecture: "autoencoder"
-  input_dim: null  # Will be set automatically
-  encoding_dim: 32
-  hidden_layers: [64, 32]
-  activation: "relu"
-  output_activation: "sigmoid"
+  activation: relu
+  architecture: autoencoder
   dropout_rate: 0.2
-
-# Training Configuration
+  encoding_dim: 32
+  hidden_layers:
+  - 64
+  - 32
+  input_dim: 25
+  output_activation: sigmoid
 training:
-  epochs: 100
   batch_size: 256
-  learning_rate: 0.001
-  optimizer: "adam"
   early_stopping:
     enabled: true
+    monitor: val_loss
     patience: 10
-    monitor: "val_loss"
-  model_save_path: "models/autoencoder_model.h5"
-
-# Anomaly Detection
-anomaly_detection:
-  threshold_method: "percentile"  # Options: percentile, iqr, statistical
-  threshold_percentile: 95.0  # For percentile method
-  threshold_multiplier: 1.5  # For IQR method
-
-# Evaluation
-evaluation:
-  metrics_file: "results/metrics.txt"
-  plots_dir: "results/plots"
-  save_predictions: true
-
-# Logging
-logging:
-  level: "INFO"
-  log_file: "logs/training.log"
-
+  epochs: 20
+  learning_rate: 0.001
+  model_save_path: models/autoencoder_model.h5
+  optimizer: adam

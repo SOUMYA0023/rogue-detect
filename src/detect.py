@@ -69,7 +69,8 @@ class RogueDeviceDetector:
         df_clean = self.preprocessor.clean_data(df)
         normal_df, _ = self.preprocessor.separate_normal_anomalous(df_clean)
         
-        X_normal = self.feature_engineer.process_features(normal_df, fit=False)
+        # Fit feature engineer on normal data
+        X_normal = self.feature_engineer.process_features(normal_df, fit=True)
         normal_errors = self.autoencoder.calculate_reconstruction_error(X_normal.values)
         
         method = self.config['anomaly_detection']['threshold_method']
@@ -101,6 +102,15 @@ class RogueDeviceDetector:
             DataFrame with anomaly predictions and scores
         """
         logger.info(f"Detecting anomalies in {len(data)} samples...")
+        
+        # Ensure feature engineer is fitted (if not already)
+        if self.feature_engineer.scaler is None:
+            logger.info("Fitting feature engineer on data...")
+            # Fit on normal data if available, otherwise fit on all data
+            df = self.preprocessor.load_data()
+            df_clean = self.preprocessor.clean_data(df)
+            normal_df, _ = self.preprocessor.separate_normal_anomalous(df_clean)
+            self.feature_engineer.process_features(normal_df, fit=True)
         
         # Process features
         X_processed = self.feature_engineer.process_features(data, fit=False)
